@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: encoderservice
+
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8500/eureka/

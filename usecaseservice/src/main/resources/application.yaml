@@ -1,3 +1,13 @@
+server:
+  port: 8010
+
+
 spring:
   application:
     name: usecaseservice
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8500/eureka/
