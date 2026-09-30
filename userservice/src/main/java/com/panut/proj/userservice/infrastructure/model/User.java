@@ -1,6 +1,8 @@
 package com.panut.proj.userservice.infrastructure.model;
 
 
+import com.panut.micro.exceptionhandler.persistence.UUIDStringBaseEntity;
+import com.panut.proj.userservice.api.responsebody.UserResponseBody;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.springframework.data.annotation.Id;
@@ -12,19 +14,14 @@ import java.util.UUID;
 
 @Table(name = "users")
 @Getter
-public class User {
-    @Id
-    @Column("user_id")
-    private UUID userid = UUID.randomUUID();
-
-
+public class User extends UUIDStringBaseEntity {
     @NotBlank
     @Column("username")
     private String username;
 
     @NotBlank
     @Column("password_hash")
-    private String password;
+    private String passwordHash;
 
 
     protected User() {
@@ -33,9 +30,14 @@ public class User {
 
     @Builder
     public User(String username,
-                String password) {
+                String passwordHash) {
         this.username = username;
-        this.password = password;
+        this.passwordHash = passwordHash;
+        setInsert();
+    }
+
+    public UserResponseBody toResponse() {
+        return new UserResponseBody(getId());
     }
 
 }

@@ -9,5 +9,5 @@ import java.util.UUID;
 
 
 public interface UserRepository extends ReactiveCrudRepository<User,
-        UUID> {
+        String> {
 }

@@ -1,6 +1,6 @@
 package com.panut.proj.userservice.infrastructure.exceptionhandler;
 
-import com.panut.micro.exceptionhandler.handler.MonoGlobalExceptionHandler;
+import com.panut.micro.exceptionhandler.exception.handler.MonoGlobalExceptionHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
