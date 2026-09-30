@@ -32,8 +32,8 @@ public class MonoGlobalExceptionHandler {
     }
 
 
-    @ExceptionHandler(Conflict.class)
-    public Mono<ResponseEntity<Map<String,String>>> handleConflict(Conflict e,
+    @ExceptionHandler({Conflict.class, BusinessException.class})
+    public Mono<ResponseEntity<Map<String,String>>> handleConflict(Exception e,
                                                            ServerWebExchange w) {
         return handleError(e, w, HttpStatus.CONFLICT);
     }
