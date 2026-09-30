@@ -32,7 +32,7 @@
 	</properties>
 	<dependencies>
 
-		<!--Handler just like jdbc but r2dbc!!!-->
+		<!--Handler just like jdbc/hibernate but r2dbc!!!-->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-r2dbc</artifactId>
@@ -45,8 +45,8 @@
 		<!--Driver -->
 		<dependency>
 			<groupId>com.panut.micro</groupId>
-			<artifactId>exceptionhandler</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
+			<artifactId>micronaughti</artifactId>
+			<version>1.0.0</version>
 		</dependency>
 
 		<dependency>

@@ -1,6 +1,8 @@
 package com.panut.proj.userservice.infrastructure.model;
 
 
+import com.panut.micro.exceptionhandler.persistence.UUIDStringBaseEntity;
+import com.panut.proj.userservice.api.responsebody.UserRoleResponseBody;
 import lombok.Builder;
 import lombok.Getter;
 import org.springframework.data.annotation.Id;
@@ -12,13 +14,9 @@ import java.util.UUID;
 
 @Table(name = "user_roles")
 @Getter
-public class UserRole {
-    @Id
-    @Column("user_role_id")
-    private UUID userRoleId = UUID.randomUUID();
-
+public class UserRole extends UUIDStringBaseEntity {
     @Column("user_id")
-    private UUID userId;
+    private String userId;
 
     @Column("user_role_type_id")
     private Long userRoleTypeId;
@@ -29,9 +27,13 @@ public class UserRole {
 
 
     @Builder
-    public UserRole(UUID userId,
+    public UserRole(String userId,
                     Long userRoleTypeId) {
         this.userId = userId;
         this.userRoleTypeId = userRoleTypeId;
+        setInsert();
     }
+
+
+
 }

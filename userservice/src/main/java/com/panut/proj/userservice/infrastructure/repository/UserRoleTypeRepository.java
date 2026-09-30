@@ -16,6 +16,7 @@ public interface UserRoleTypeRepository extends ReactiveCrudRepository<UserRoleT
         Long> {
 
 
+    Mono<UserRoleType> findByUserRoleEnum(UserRoleEnum userRoleEnum);
 
     Mono<Boolean> existsByUserRoleEnum(UserRoleEnum userRoleEnum);
 }
