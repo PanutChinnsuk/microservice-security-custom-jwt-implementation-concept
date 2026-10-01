@@ -12,7 +12,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 public class WebClientConfig {
 
 
-    @Bean("thisWebClientBuilder")
+    @Bean
     @LoadBalanced
     public WebClient.Builder builder() {
         return WebClient.builder();
