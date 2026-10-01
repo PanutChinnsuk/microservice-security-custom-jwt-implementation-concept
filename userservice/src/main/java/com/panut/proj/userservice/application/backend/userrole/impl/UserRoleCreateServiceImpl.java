@@ -1,6 +1,6 @@
 package com.panut.proj.userservice.application.backend.userrole.impl;
 
-import com.panut.micro.exceptionhandler.exception.BusinessException;
+import com.panut.micro.micronaughti.exception.BusinessException;
 import com.panut.proj.userservice.application.backend.user.query.UserFinder;
 import com.panut.proj.userservice.application.backend.userrole.UserRoleEntityManager;
 import com.panut.proj.userservice.application.backend.userrole.results.UserRoleCreatedResult;
@@ -54,5 +54,17 @@ public class UserRoleCreateServiceImpl implements UserRoleCreateService {
 
 
 
+    }
+
+    @Override
+    public Mono<Void> addDefaultRole(final User user) {
+        return userRoleTypeFinder.findForAddingUserRole(UserRoleEnum.USER)
+                .flatMap(a ->
+                    userRoleEntityManager.save(
+                            UserRole.builder()
+                                    .userId(user.getId())
+                                    .userRoleTypeId(a.getUserRoleTypeId())
+                                    .build())
+                ).then();
     }
 }

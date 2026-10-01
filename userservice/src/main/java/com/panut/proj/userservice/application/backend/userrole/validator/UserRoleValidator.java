@@ -1,6 +1,6 @@
 package com.panut.proj.userservice.application.backend.userrole.validator;
 
-import com.panut.micro.exceptionhandler.exception.BusinessException;
+import com.panut.micro.micronaughti.exception.BusinessException;
 import com.panut.proj.userservice.core.UserRoleEnum;
 import com.panut.proj.userservice.infrastructure.model.User;
 import com.panut.proj.userservice.infrastructure.repository.UserRoleRepository;
@@ -27,4 +27,6 @@ public class UserRoleValidator {
 
 
     }
+
+
 }

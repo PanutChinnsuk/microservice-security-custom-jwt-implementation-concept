@@ -1,7 +1,7 @@
 package com.panut.proj.userservice.infrastructure.model;
 
 
-import com.panut.micro.exceptionhandler.persistence.UUIDStringBaseEntity;
+import com.panut.micro.micronaughti.persistence.UUIDStringBaseEntity;
 import com.panut.proj.userservice.api.responsebody.UserRoleResponseBody;
 import lombok.Builder;
 import lombok.Getter;

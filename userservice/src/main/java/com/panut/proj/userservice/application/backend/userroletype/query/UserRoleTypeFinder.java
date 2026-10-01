@@ -1,6 +1,6 @@
 package com.panut.proj.userservice.application.backend.userroletype.query;
 
-import com.panut.micro.exceptionhandler.exception.NotFound;
+import com.panut.micro.micronaughti.exception.NotFound;
 import com.panut.proj.userservice.core.UserRoleEnum;
 import com.panut.proj.userservice.infrastructure.model.UserRoleType;
 import com.panut.proj.userservice.infrastructure.repository.UserRoleTypeRepository;
