@@ -1,13 +1,14 @@
 package com.panut.proj.userservice.infrastructure.model;
 
 
-import com.panut.micro.exceptionhandler.persistence.UUIDStringBaseEntity;
+import com.panut.micro.micronaughti.persistence.UUIDStringBaseEntity;
 import com.panut.proj.userservice.api.responsebody.UserResponseBody;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
+import reactor.core.publisher.Mono;
 
 import java.util.UUID;
 
@@ -38,6 +39,12 @@ public class User extends UUIDStringBaseEntity {
 
     public UserResponseBody toResponse() {
         return new UserResponseBody(getId());
+    }
+
+
+    public Mono<Void> changeUsername(String st) {
+        return Mono.fromRunnable(() -> this.username = st).then();
+
     }
 
 }

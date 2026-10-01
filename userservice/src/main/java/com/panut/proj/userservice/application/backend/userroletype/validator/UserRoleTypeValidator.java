@@ -1,6 +1,6 @@
 package com.panut.proj.userservice.application.backend.userroletype.validator;
 
-import com.panut.micro.exceptionhandler.exception.Conflict;
+import com.panut.micro.micronaughti.exception.Conflict;
 import com.panut.proj.userservice.core.UserRoleEnum;
 import com.panut.proj.userservice.infrastructure.model.UserRoleType;
 import com.panut.proj.userservice.infrastructure.repository.UserRoleTypeRepository;

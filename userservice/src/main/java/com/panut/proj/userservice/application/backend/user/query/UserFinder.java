@@ -1,6 +1,6 @@
 package com.panut.proj.userservice.application.backend.user.query;
 
-import com.panut.micro.exceptionhandler.exception.NotFound;
+import com.panut.micro.micronaughti.exception.NotFound;
 import com.panut.proj.userservice.infrastructure.model.User;
 import com.panut.proj.userservice.infrastructure.repository.UserRepository;
 import org.springframework.stereotype.Component;

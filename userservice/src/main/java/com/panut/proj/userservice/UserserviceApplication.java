@@ -1,22 +1,25 @@
 package com.panut.proj.userservice;
 
+import com.panut.micro.micronaughti.services.client.SignatureWebClient;
+import com.panut.micro.micronaughti.services.signature.ServiceJwtSignature;
+import com.panut.micro.servicemaps.paths.EncoderServiceMaps;
 import com.panut.proj.userservice.core.UserRoleEnum;
 import com.panut.proj.userservice.infrastructure.model.User;
 import com.panut.proj.userservice.infrastructure.model.UserRoleType;
+import com.panut.proj.userservice.infrastructure.repository.UserRepository;
 import com.panut.proj.userservice.infrastructure.repository.UserRoleTypeRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration;
 import org.springframework.context.annotation.Bean;
+import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
-@SpringBootApplication
+@SpringBootApplication(exclude = UserDetailsServiceAutoConfiguration.class)
+@EnableScheduling
 public class UserserviceApplication {
-	private final UserRoleTypeRepository userRoleTypeRepository;
-
-	public UserserviceApplication(UserRoleTypeRepository userRoleTypeRepository) {
-		this.userRoleTypeRepository = userRoleTypeRepository;
-	}
 
 
 	public static void main(String[] args) {
