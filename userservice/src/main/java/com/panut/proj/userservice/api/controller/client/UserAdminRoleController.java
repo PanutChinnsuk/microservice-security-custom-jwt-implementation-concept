@@ -1,5 +1,6 @@
 package com.panut.proj.userservice.api.controller.client;
 
+import com.panut.micro.micronaughti.services.aop.anno.MonoServiceHasAuthority;
 import com.panut.proj.userservice.api.request.UserRoleAddRequest;
 import com.panut.proj.userservice.api.responsebody.UserRoleResponseBody;
 import com.panut.proj.userservice.application.backend.userrole.UserRoleOrchestrator;
@@ -19,6 +20,7 @@ public class UserAdminRoleController {
     public UserAdminRoleController(UserRoleOrchestrator userRoleOrchestrator) {
         this.userRoleOrchestrator = userRoleOrchestrator;
     }
+
 
     @PostMapping("/add")
     public Mono<ResponseEntity<UserRoleResponseBody>> addUserRole(

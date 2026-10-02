@@ -8,3 +8,8 @@ eureka:
   client:
     serviceUrl:
       defaultZone: http://localhost:8500/eureka/
+
+
+logging:
+  level:
+    com.panut.micro.micronaughti.services.filters: DEBUG

@@ -15,23 +15,33 @@ import reactor.core.publisher.Mono;
 
 @Slf4j
 public class ServiceAuthorityMonoSignatureFilter implements WebFilter, Ordered {
+
+    private Mono<Void> putContext(ServerWebExchange exchange, WebFilterChain chain,
+                                  ServicePrincipal servicePrincipal) {
+        return chain.filter(exchange)
+                .contextWrite(c -> c.put(ServicePrincipal.class,
+                        servicePrincipal));
+    }
+
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, WebFilterChain chain) {
+        log.debug("Entered ServiceAuthorityMonoSignatureFilter.");
+
         return JwtTokenHeader
                 .getToken(exchange)
+                .doOnNext(a -> log.debug("Get token from exchange."))
                 .flatMap(a -> JwtTokenClaim.getValidated(a))
+                .doOnNext(a -> log.debug("Turned token into claims."))
                 .flatMap(a -> JwtTokenClaim.getServiceAuthority(a))
+                .doOnNext(a -> log.debug("Get service authority from validated claims."))
                 .flatMap(a -> ServicePrincipal.toNew(a))
-                .flatMap(a -> chain
-                        .filter(exchange).contextWrite(
-                                c -> c.put(a.getClass(), a)
-                        ))
-                .doOnNext(a -> log.info("Put service authority from read."))
-                .switchIfEmpty(chain.filter(exchange)
-                        .doOnNext(a -> log.info("Empty service authority header."))
-                );
-
-
+                .doOnNext(a -> log.debug("Turned service authority into authority principal."))
+                .switchIfEmpty(Mono.defer(() -> {
+                    return Mono.just(ServicePrincipal.defaultWithAccess("NONE"));
+                }))
+                .doOnNext(a -> a.getAuthority().stream().forEach(s ->
+                        log.debug("Service authorities -> {}", s)))
+                .flatMap(a -> putContext(exchange, chain, a));
     }
 
 
