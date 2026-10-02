@@ -1,8 +1,11 @@
 package com.panut.proj.userservice.infrastructure.micronaughti;
 
 import com.panut.micro.micronaughti.exception.handler.MonoGlobalExceptionHandler;
+import com.panut.micro.micronaughti.services.aop.MonoServiceHasAuthorityAspect;
+import com.panut.micro.micronaughti.services.aop.anno.MonoServiceHasAuthority;
 import com.panut.micro.micronaughti.services.client.SignatureWebClient;
 import com.panut.micro.micronaughti.services.config.DefaultServiceSignatureConfig;
+import com.panut.micro.micronaughti.services.filters.ServiceAuthorityMonoSignatureFilter;
 import com.panut.micro.micronaughti.services.signature.ServiceJwtSignature;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -19,6 +22,8 @@ public class MicroNaughtiBeanConfig {
         serviceSignatureConfig.setServiceKey("seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey");
         serviceSignatureConfig.setRenewMinutes(15);
 
+        serviceSignatureConfig.addAuthority("encoderservice.hash");
+
         return serviceSignatureConfig;
     }
 
@@ -33,6 +38,7 @@ public class MicroNaughtiBeanConfig {
         return new SignatureWebClient(builder,
                 serviceJwtSignature());
     }
+
 
 
 }

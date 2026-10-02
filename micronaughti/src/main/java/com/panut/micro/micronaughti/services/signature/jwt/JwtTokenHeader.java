@@ -9,10 +9,11 @@ public class JwtTokenHeader {
 
 
     public static final Mono<String> getToken(ServerWebExchange serverWebExchange) {
-        return Mono.justOrEmpty(
-                serverWebExchange.getRequest()
-                        .getHeaders()
-                        .getFirst(SERVICE_AUTH_HEADER)
+        return Mono.defer(() -> {
+                    return Mono.justOrEmpty(serverWebExchange.getRequest()
+                            .getHeaders()
+                            .getFirst(SERVICE_AUTH_HEADER));
+                }
         );
     }
 }

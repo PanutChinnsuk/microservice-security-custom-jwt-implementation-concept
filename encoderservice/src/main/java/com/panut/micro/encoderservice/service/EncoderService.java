@@ -1,5 +1,6 @@
 package com.panut.micro.encoderservice.service;
 
+import com.panut.micro.micronaughti.services.aop.anno.MonoServiceHasAuthority;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
@@ -14,6 +15,7 @@ public class EncoderService {
     public EncoderService(PasswordEncoder passwordEncoder) {
         this.passwordEncoder = passwordEncoder;
     }
+
 
 
     public Mono<String> toHash(final String any) {

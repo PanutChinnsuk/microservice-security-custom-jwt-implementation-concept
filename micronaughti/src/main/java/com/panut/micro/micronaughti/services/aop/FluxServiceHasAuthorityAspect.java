@@ -19,9 +19,10 @@ public class FluxServiceHasAuthorityAspect {
     public Object fluxAspect(ProceedingJoinPoint jp,
                                        FluxServiceHasAuthority anno) throws Throwable {
         return Flux.deferContextual(c -> {
-            ServicePrincipal principal = c.get(ServicePrincipal.class);
+            ServicePrincipal principal = c.getOrDefault(ServicePrincipal.class,
+                    ServicePrincipal.defaultWithAccess(anno.value()));
 
-            if (principal.hasAuthority(anno.value()))
+            if (!principal.hasAuthority(anno.value()))
                 return Flux.error(() -> new Unauthorized("Unauthorized service call."));
 
             try {
