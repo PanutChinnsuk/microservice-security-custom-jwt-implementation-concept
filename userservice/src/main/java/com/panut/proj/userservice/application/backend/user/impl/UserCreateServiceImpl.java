@@ -3,7 +3,7 @@ package com.panut.proj.userservice.application.backend.user.impl;
 
 import com.panut.micro.micronaughti.exception.Unauthorized;
 import com.panut.micro.micronaughti.services.client.SignatureWebClient;
-import com.panut.micro.servicemaps.paths.EncoderServiceMaps;
+import com.panut.micro.servicemaps.paths.EncoderService;
 import com.panut.proj.userservice.application.backend.user.UserEntityManager;
 import com.panut.proj.userservice.application.backend.user.service.UserCreateService;
 import com.panut.proj.userservice.application.backend.user.validator.UserDuplicateValidator;
@@ -45,7 +45,7 @@ public class UserCreateServiceImpl implements UserCreateService {
         return userDuplicateValidator.validateDuplicate(username)
                 .then(webClient
                         .post()
-                        .uri(EncoderServiceMaps.hash, userPassword)
+                        .uri(EncoderService.hash, userPassword)
                         .retrieve()
                         .bodyToMono(String.class))
                 .flatMap(hashed -> userEntityManager

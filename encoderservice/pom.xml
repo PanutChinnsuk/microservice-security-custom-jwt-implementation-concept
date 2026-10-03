@@ -70,6 +70,13 @@
 		</dependency>
 
 		<dependency>
+			<groupId>com.panut.micro</groupId>
+			<artifactId>servicemaps</artifactId>
+			<version>0.0.1</version>
+		</dependency>
+
+
+		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-aspectj</artifactId>
 		</dependency>

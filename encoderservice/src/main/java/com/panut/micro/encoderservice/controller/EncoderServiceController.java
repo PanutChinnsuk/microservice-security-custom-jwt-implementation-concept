@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Mono;
 
 @RestController
-@RequestMapping("/encode")
+@RequestMapping(com.panut.micro.servicemaps.paths.EncoderService.prefixed)
 public class EncoderServiceController {
     private final EncoderService encoderService;
 
@@ -20,8 +20,8 @@ public class EncoderServiceController {
     }
 
 
-    @MonoServiceHasAuthority("encoderservice.hash")
-    @PostMapping("/hash/{any}")
+    @MonoServiceHasAuthority(com.panut.micro.servicemaps.paths.EncoderService.hashAuthority)
+    @PostMapping(com.panut.micro.servicemaps.paths.EncoderService.hashMethod)
     public Mono<String> hash(@PathVariable("any") String any) {
         return encoderService.toHash(any);
     }
