@@ -38,7 +38,7 @@ public class UserRoleCreateServiceImpl implements UserRoleCreateService {
     @Override
     public Mono<UserRoleCreatedResult> createUserRole(final String userId,
                                                       final UserRoleEnum userRoleEnum) {
-        return userFinder.findGenericUser(userId)
+        return userFinder.findGenericUserByUserId(userId)
                 .flatMap(u -> userRoleValidator.validateDuplicateRole(u, userRoleEnum))
                 .then(userRoleTypeFinder.findForAddingUserRole(userRoleEnum))
                 .flatMap(a -> userRoleEntityManager

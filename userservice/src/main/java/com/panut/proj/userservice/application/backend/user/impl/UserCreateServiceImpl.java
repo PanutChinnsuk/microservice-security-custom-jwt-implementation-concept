@@ -6,6 +6,7 @@ import com.panut.micro.micronaughti.services.client.SignatureWebClient;
 import com.panut.micro.servicemaps.paths.EncoderServiceMaps;
 import com.panut.proj.userservice.application.backend.user.UserEntityManager;
 import com.panut.proj.userservice.application.backend.user.service.UserCreateService;
+import com.panut.proj.userservice.application.backend.user.validator.UserDuplicateValidator;
 import com.panut.proj.userservice.application.backend.userrole.service.UserRoleCreateService;
 import com.panut.proj.userservice.infrastructure.model.User;
 import lombok.extern.slf4j.Slf4j;
@@ -20,14 +21,17 @@ public class UserCreateServiceImpl implements UserCreateService {
     private final UserEntityManager userEntityManager;
     private final UserRoleCreateService userRoleCreateService;
     private final WebClient webClient;
+    private final UserDuplicateValidator userDuplicateValidator;
 
 
     public UserCreateServiceImpl(UserEntityManager userEntityManager,
                                  WebClient webClient,
-                                 UserRoleCreateService userRoleCreateService) {
+                                 UserRoleCreateService userRoleCreateService,
+                                 UserDuplicateValidator userDuplicateValidator) {
         this.userEntityManager = userEntityManager;
         this.userRoleCreateService = userRoleCreateService;
         this.webClient = webClient;
+        this.userDuplicateValidator = userDuplicateValidator;
 
 
     }
@@ -38,11 +42,12 @@ public class UserCreateServiceImpl implements UserCreateService {
     public Mono<User> createUser(final String username,
                                  final String userPassword) {
 
-        return webClient
-                .post()
-                .uri(EncoderServiceMaps.hash, userPassword)
-                .retrieve()
-                .bodyToMono(String.class)
+        return userDuplicateValidator.validateDuplicate(username)
+                .then(webClient
+                        .post()
+                        .uri(EncoderServiceMaps.hash, userPassword)
+                        .retrieve()
+                        .bodyToMono(String.class))
                 .flatMap(hashed -> userEntityManager
                         .save(User.builder()
                                 .username(username)
