@@ -3,6 +3,8 @@ spring:
     name: encoderservice
 
 
+micronaughti:
+  secret-key: seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey
 
 eureka:
   client:

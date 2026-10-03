@@ -1,5 +1,6 @@
 package com.panut.micro.encoderservice;
 
+import com.panut.micro.encoderservice.config.MicronaughtiConfig;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -13,6 +14,7 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 UserDetailsServiceAutoConfiguration.class,
 ReactiveUserDetailsServiceAutoConfiguration.class})
 public class EncoderserviceApplication {
+	
 
 	public static void main(String[] args) {
 		SpringApplication.run(EncoderserviceApplication.class, args);
@@ -22,6 +24,9 @@ public class EncoderserviceApplication {
 	@Bean
 	public CommandLineRunner commandLineRunner() {
 		return args -> {
+
+
+
 			System.out.println("Encoder service started///////");
 		};
 	}

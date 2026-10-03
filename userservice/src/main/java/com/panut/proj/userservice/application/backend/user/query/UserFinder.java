@@ -15,9 +15,16 @@ public class UserFinder {
     }
 
 
-    public Mono<User> findGenericUser(final String userId) {
+    public Mono<User> findGenericUserByUserId(final String userId) {
         return userRepository.findById(userId)
                 .switchIfEmpty(Mono.<User>error(() ->
                         new NotFound("User not found by id for generic purpose.")));
+    }
+
+
+    public Mono<User> findGenericUserByUsername(String username) {
+        return userRepository.findByUsername(username)
+                .switchIfEmpty(Mono.<User>error(() ->
+                        new NotFound("User not found by username for generic purpose.")));
     }
 }

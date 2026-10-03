@@ -1,4 +1,4 @@
-package com.panut.proj.userservice.application.backend.user;
+package com.panut.proj.userservice.application.orchestrator;
 
 import com.panut.proj.userservice.api.responsebody.UserResponseBody;
 import com.panut.proj.userservice.application.backend.user.service.UserCreateService;

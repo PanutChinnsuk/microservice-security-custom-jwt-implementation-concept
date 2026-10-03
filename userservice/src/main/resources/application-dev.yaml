@@ -2,6 +2,9 @@ server:
   port: 8011
 
 
+micronaughti:
+  secret-key: seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey
+
 spring:
   application:
     name: userservice

@@ -7,21 +7,22 @@ import com.panut.micro.micronaughti.services.client.SignatureWebClient;
 import com.panut.micro.micronaughti.services.config.DefaultServiceSignatureConfig;
 import com.panut.micro.micronaughti.services.filters.ServiceAuthorityMonoSignatureFilter;
 import com.panut.micro.micronaughti.services.signature.ServiceJwtSignature;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.client.WebClient;
 
 @Configuration
 public class MicroNaughtiBeanConfig {
-
+    @Value("${micronaughti.secret-key}")
+    private String secretKey;
 
 
     @Bean
     public DefaultServiceSignatureConfig defaultServiceSignatureConfig() {
         DefaultServiceSignatureConfig serviceSignatureConfig = new DefaultServiceSignatureConfig();
-        serviceSignatureConfig.setServiceKey("seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey");
-        serviceSignatureConfig.setRenewMinutes(15);
 
+        serviceSignatureConfig.setServiceKey(secretKey);
         serviceSignatureConfig.addAuthority("encoderservice.hash");
 
         return serviceSignatureConfig;

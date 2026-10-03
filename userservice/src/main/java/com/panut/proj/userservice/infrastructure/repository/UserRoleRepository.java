@@ -26,4 +26,7 @@ public interface UserRoleRepository extends ReactiveCrudRepository<UserRole,
             """)
     Mono<UserRole> alreadyExists(@Param("userRoleEnum")UserRoleEnum addingUserRoleEnum,
                                  @Param("userId") String userId);
+
+    Mono<Void> deleteByUserId(String userId);
+    Mono<UserRole> findByUserId(String userId);
 }
