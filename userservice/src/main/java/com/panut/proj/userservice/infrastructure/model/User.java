@@ -9,6 +9,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
 import org.springframework.data.relational.core.mapping.Table;
 import reactor.core.publisher.Mono;
+import reactor.core.scheduler.Schedulers;
 
 import java.util.UUID;
 
@@ -42,9 +43,5 @@ public class User extends UUIDStringBaseEntity {
     }
 
 
-    public Mono<Void> changeUsername(String st) {
-        return Mono.fromRunnable(() -> this.username = st).then();
-
-    }
 
 }

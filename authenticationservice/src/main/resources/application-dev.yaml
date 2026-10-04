@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: authenticationservice
+
+
+
+micronaughti:
+  secret-key: seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey
+
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8500/eureka/

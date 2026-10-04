@@ -23,7 +23,7 @@ public class MonoServiceHasAuthorityAspect {
                     ServicePrincipal.defaultWithAccess(anno.value()));
 
             if (!principal.hasAuthority(anno.value())) {
-                log.info("Service does not have authorized call.");
+                log.info("Service does not have authorized call. Wanted: {}", anno.value());
                 return Mono.error(() -> new Unauthorized("Unauthorized service call."));
             }
             log.info("Service has authorized call.");
