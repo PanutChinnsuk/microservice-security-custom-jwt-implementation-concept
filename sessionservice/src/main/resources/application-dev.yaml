@@ -1,0 +1,30 @@
+spring:
+  r2dbc:
+    url: r2dbc:mysql://localhost:3306/security_micro_service
+    username: root
+    password: a11211121A_
+
+
+  application:
+    name: sessionservice
+
+
+session:
+  expiry-based-time-zone: +07:00
+  access-expires-minutes: 5
+  secret-key: secretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecret
+
+micronaughti:
+  secret-key: sessionAppServiceKeysessionAppServiceKeysessionAppServiceKeysessionAppServiceKeysessionAppServiceKey
+
+
+logging:
+  level:
+    org:
+      springframework:
+        r2dbc: DEBUG
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8500/eureka/

@@ -74,6 +74,12 @@
 			<artifactId>spring-boot-starter-aspectj</artifactId>
 		</dependency>
 
+		<dependency>
+			<groupId>com.panut.micro</groupId>
+			<artifactId>servicemaps</artifactId>
+			<version>0.0.1</version>
+		</dependency>
+
 		<!--Microanughti Required -->
 
 		<dependency>
@@ -97,11 +103,7 @@
 			<artifactId>spring-cloud-starter-loadbalancer</artifactId>
 		</dependency>
 
-		<dependency>
-			<groupId>com.panut.micro</groupId>
-			<artifactId>servicemaps</artifactId>
-			<version>0.0.1</version>
-		</dependency>
+
 
 
 
