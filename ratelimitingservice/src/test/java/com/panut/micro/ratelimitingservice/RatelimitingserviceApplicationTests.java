@@ -1,10 +1,10 @@
-package com.panut.proj.jwtservice;
+package com.panut.micro.ratelimitingservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class JwtserviceApplicationTests {
+class RatelimitingserviceApplicationTests {
 
 	@Test
 	void contextLoads() {

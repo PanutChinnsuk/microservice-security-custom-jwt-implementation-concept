@@ -25,4 +25,13 @@ public class EncoderServiceController {
     public Mono<String> hash(@PathVariable("any") String any) {
         return encoderService.toHash(any);
     }
+
+    @MonoServiceHasAuthority(com.panut.micro.servicemaps.paths.EncoderService.matchAuthority)
+    @PostMapping(com.panut.micro.servicemaps.paths.EncoderService.matchMethod)
+    public Mono<Boolean> match(@PathVariable("raw") String raw,
+                               @PathVariable("hash") String hash) {
+        return encoderService.isMatched(raw, hash);
+    }
+
+
 }

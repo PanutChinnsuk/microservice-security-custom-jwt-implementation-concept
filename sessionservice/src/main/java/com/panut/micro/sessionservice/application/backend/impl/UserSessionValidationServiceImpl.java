@@ -6,9 +6,11 @@ import com.panut.micro.sessionservice.application.backend.service.UserSessionVal
 import com.panut.micro.sessionservice.application.backend.validator.UserSessionValidator;
 import com.panut.micro.sessionservice.infrastructure.model.UserSession;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Mono;
 
 @Service
+@Transactional
 public class UserSessionValidationServiceImpl implements UserSessionValidationService {
     private final UserSessionFinder userSessionFinder;
     private final UserSessionValidator userSessionValidator;

@@ -1,13 +1,14 @@
-package com.panut.proj.jwtservice;
+package com.panut.micro.ratelimitingservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class JwtserviceApplication {
+public class RatelimitingserviceApplication {
+
 
 	public static void main(String[] args) {
-		SpringApplication.run(JwtserviceApplication.class, args);
+		SpringApplication.run(RatelimitingserviceApplication.class, args);
 	}
 
 }
