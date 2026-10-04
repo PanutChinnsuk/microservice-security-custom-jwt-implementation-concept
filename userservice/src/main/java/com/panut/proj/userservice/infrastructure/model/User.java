@@ -2,6 +2,7 @@ package com.panut.proj.userservice.infrastructure.model;
 
 
 import com.panut.micro.micronaughti.persistence.UUIDStringBaseEntity;
+import com.panut.proj.userservice.api.responsebody.UserLoginResponseBody;
 import com.panut.proj.userservice.api.responsebody.UserResponseBody;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
@@ -40,6 +41,10 @@ public class User extends UUIDStringBaseEntity {
 
     public UserResponseBody toResponse() {
         return new UserResponseBody(getId(), username);
+    }
+
+    public UserLoginResponseBody toLoginResponse() {
+        return new UserLoginResponseBody(getId(), username, passwordHash);
     }
 
 

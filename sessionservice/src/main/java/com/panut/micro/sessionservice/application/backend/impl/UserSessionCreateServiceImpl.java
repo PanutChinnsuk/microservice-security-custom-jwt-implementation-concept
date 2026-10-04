@@ -7,9 +7,11 @@ import com.panut.micro.sessionservice.application.config.SessionConfig;
 import com.panut.micro.sessionservice.application.jwt.AccessTokenBuilder;
 import com.panut.micro.sessionservice.infrastructure.model.UserSession;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Mono;
 
 @Service
+@Transactional
 public class UserSessionCreateServiceImpl implements UserSessionCreateService {
     private final UserSessionEntityManager userSessionEntityManager;
     private final SessionConfig sessionConfig;

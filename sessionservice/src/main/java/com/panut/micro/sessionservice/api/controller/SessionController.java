@@ -30,23 +30,22 @@ public class SessionController {
 
     @MonoServiceHasAuthority(SessionService.createAccessSessionAuhority)
     @PostMapping(SessionService.createAccessSessionMethod)
-    public Mono<ResponseEntity<SessionCreateResponse>> createAccessSession(@RequestBody
+    public Mono<SessionCreateResponse> createAccessSession(@RequestBody
                                                     @Valid UserSessionCreateRequest r) {
         return userSessionCreateService.createUserSession(
                 r.getUserId(),r.getClientAddress()
-        ).map(SessionCreateResponse::toResponse).map(ResponseEntity::ok);
+        ).map(SessionCreateResponse::toResponse);
 
     }
 
     @MonoServiceHasAuthority(SessionService.validateSessionAuhority)
     @PostMapping(SessionService.validateSessionMethod)
-    public Mono<ResponseEntity<SessionValidatedResponse>> validateSession(@RequestBody
+    public Mono<SessionValidatedResponse> validateSession(@RequestBody
                                                                            @Valid UserSessionValidateRequest r) {
         return userSessionValidationService
                 .validateUserSession(r.getSessionId(),
                         r.getCurrentUserId(),
-                        r.getClientAddress())
-                .map(ResponseEntity::ok);
+                        r.getClientAddress());
 
     }
 }

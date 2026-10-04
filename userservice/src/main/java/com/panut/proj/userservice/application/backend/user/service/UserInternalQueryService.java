@@ -1,5 +1,6 @@
 package com.panut.proj.userservice.application.backend.user.service;
 
+import com.panut.proj.userservice.api.responsebody.UserLoginResponseBody;
 import com.panut.proj.userservice.api.responsebody.UserResponseBody;
 import com.panut.proj.userservice.application.backend.user.query.UserFinder;
 import com.panut.proj.userservice.infrastructure.model.User;
@@ -14,6 +15,10 @@ public class UserInternalQueryService {
         this.userFinder = userFinder;
     }
 
+    public Mono<UserLoginResponseBody> getForLogin(String username) {
+        return userFinder.findGenericUserByUsername(username)
+                .map(User::toLoginResponse);
+    }
 
     public Mono<UserResponseBody> findByUsername(String username) {
         return userFinder.findGenericUserByUsername(username)
