@@ -13,7 +13,8 @@ spring:
     username: root
     password: a11211121A_
 
-
+session:
+  secret-key: apiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKey
 
 
 eureka:

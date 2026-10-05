@@ -1,8 +1,8 @@
 package com.panut.proj.userservice;
 
 import com.panut.micro.micronaughti.services.client.SignatureWebClient;
+import com.panut.micro.micronaughti.services.config.SessionApiKey;
 import com.panut.micro.micronaughti.services.signature.ServiceJwtSignature;
-import com.panut.micro.servicemaps.paths.EncoderServiceMaps;
 import com.panut.proj.userservice.core.UserRoleEnum;
 import com.panut.proj.userservice.infrastructure.model.User;
 import com.panut.proj.userservice.infrastructure.model.UserRoleType;
@@ -25,6 +25,7 @@ ReactiveUserDetailsServiceAutoConfiguration.class})
 @EnableScheduling
 public class UserserviceApplication {
 
+
 	public static void main(String[] args) {
 
 
@@ -37,7 +38,7 @@ public class UserserviceApplication {
 	@Bean
 	public CommandLineRunner commandLineRunner() {
 		return args -> {
-
+			
 			System.out.println("User service started//////////");
 		};
 	}

@@ -23,7 +23,7 @@ public class JwtTokenBuilder {
                 .expiration(Date.from(Instant.now().plus(
                         config.getRenewMinutes() + preRenew, ChronoUnit.MINUTES
                 )))
-                .claim(JwtTokenHeader.SERVICE_AUTH_HEADER, serviceAuthorities)
+                .claim(JwtTokenClaim.SERVICE_AUTHORITY_CLAIM, serviceAuthorities)
                 .signWith(config.getServiceKey())
                 .compact();
     }

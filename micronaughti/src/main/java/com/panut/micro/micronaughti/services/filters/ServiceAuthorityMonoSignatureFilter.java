@@ -28,9 +28,9 @@ public class ServiceAuthorityMonoSignatureFilter implements WebFilter, Ordered {
         log.debug("Entered ServiceAuthorityMonoSignatureFilter.");
 
         return JwtTokenHeader
-                .getToken(exchange)
+                .getServiceToken(exchange)
                 .doOnNext(a -> log.debug("Get token from exchange."))
-                .flatMap(a -> JwtTokenClaim.getValidated(a))
+                .flatMap(a -> JwtTokenClaim.getValidatedService(a))
                 .doOnNext(a -> log.debug("Turned token into claims."))
                 .flatMap(a -> JwtTokenClaim.getServiceAuthority(a))
                 .doOnNext(a -> log.debug("Get service authority from validated claims."))
