@@ -19,7 +19,7 @@ public class UserOrchestrator {
 
     public Mono<UserResponseBody> createUser(final String username,
                                              final String userPassword) {
-        return userCreateService.createUser(userPassword, userPassword)
+        return userCreateService.createUser(username, userPassword)
                 .map(User::toResponse);
     }
 }

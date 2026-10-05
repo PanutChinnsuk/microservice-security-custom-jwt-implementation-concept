@@ -5,12 +5,14 @@ import com.panut.micro.sessionservice.application.backend.query.UserSessionFinde
 import com.panut.micro.sessionservice.application.backend.service.UserSessionValidationService;
 import com.panut.micro.sessionservice.application.backend.validator.UserSessionValidator;
 import com.panut.micro.sessionservice.infrastructure.model.UserSession;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Mono;
 
 @Service
 @Transactional
+@Slf4j
 public class UserSessionValidationServiceImpl implements UserSessionValidationService {
     private final UserSessionFinder userSessionFinder;
     private final UserSessionValidator userSessionValidator;
@@ -31,7 +33,10 @@ public class UserSessionValidationServiceImpl implements UserSessionValidationSe
                 .flatMap(a -> userSessionValidator
                         .validate(a, clientAddress, currentUserId)
                         .thenReturn(a))
-                .map(SessionValidatedResponse::toResponse);
+                .map(SessionValidatedResponse::toResponse)
+                .doOnSuccess(a -> log.info("Validated user session."))
+                .doOnError(e -> log.error("Failed to validate user session. {}",
+                        e.getLocalizedMessage()));
 
     }
 }

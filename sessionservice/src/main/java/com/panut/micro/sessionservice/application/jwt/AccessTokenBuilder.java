@@ -7,6 +7,7 @@ import com.panut.micro.sessionservice.application.jwt.body.JwtCreateResponse;
 import com.panut.micro.sessionservice.infrastructure.model.UserSession;
 import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
+import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -14,6 +15,7 @@ import java.time.ZoneOffset;
 import java.util.Date;
 import java.util.UUID;
 
+@Component
 public class AccessTokenBuilder {
     private final SecretKeyProvider secretKeyProvider;
     private final SessionConfig sessionConfig;

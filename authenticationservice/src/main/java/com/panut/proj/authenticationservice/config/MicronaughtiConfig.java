@@ -3,6 +3,8 @@ package com.panut.proj.authenticationservice.config;
 import com.panut.micro.micronaughti.services.client.SignatureWebClient;
 import com.panut.micro.micronaughti.services.config.DefaultServiceSignatureConfig;
 import com.panut.micro.micronaughti.services.signature.ServiceJwtSignature;
+import com.panut.micro.servicemaps.paths.EncoderService;
+import com.panut.micro.servicemaps.paths.SessionService;
 import com.panut.micro.servicemaps.paths.UserService;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -19,7 +21,10 @@ public class MicronaughtiConfig {
     public DefaultServiceSignatureConfig defaultServiceSignatureConfig() {
         DefaultServiceSignatureConfig config = new DefaultServiceSignatureConfig();
         config.setServiceKey(secretKey);
-        config.addAuthority(UserService.getByUsernameAuthority);
+        config.addAuthority(UserService.getForLoginAuthority);
+        config.addAuthority(EncoderService.matchAuthority);
+        config.addAuthority(SessionService.createAccessSessionAuhority);
+        config.addAuthority(UserService.registerAuthority);
 
 
         return config;

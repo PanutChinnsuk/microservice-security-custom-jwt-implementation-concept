@@ -25,6 +25,8 @@ public class RouteConfig {
                         .uri("lb://USECASESERVICE"))
                 .route(r -> r.path("/user/**")
                         .uri("lb://USERSERVICE"))
+                .route(r -> r.path("/authentication/**")
+                        .uri("lb://AUTHENTICATIONSERVICE"))
 
 
                 .build();
