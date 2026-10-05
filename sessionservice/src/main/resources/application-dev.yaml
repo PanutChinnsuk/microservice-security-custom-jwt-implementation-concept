@@ -1,3 +1,6 @@
+server:
+  port: 8013
+
 spring:
   r2dbc:
     url: r2dbc:mysql://localhost:3306/security_micro_service
@@ -15,7 +18,7 @@ session:
   secret-key: secretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecret
 
 micronaughti:
-  secret-key: sessionAppServiceKeysessionAppServiceKeysessionAppServiceKeysessionAppServiceKeysessionAppServiceKey
+  secret-key: seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey
 
 
 logging:

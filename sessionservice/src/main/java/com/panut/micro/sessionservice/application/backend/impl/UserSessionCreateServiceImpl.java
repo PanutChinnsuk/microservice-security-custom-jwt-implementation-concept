@@ -6,12 +6,14 @@ import com.panut.micro.sessionservice.application.backend.service.UserSessionCre
 import com.panut.micro.sessionservice.application.config.SessionConfig;
 import com.panut.micro.sessionservice.application.jwt.AccessTokenBuilder;
 import com.panut.micro.sessionservice.infrastructure.model.UserSession;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Mono;
 
 @Service
 @Transactional
+@Slf4j
 public class UserSessionCreateServiceImpl implements UserSessionCreateService {
     private final UserSessionEntityManager userSessionEntityManager;
     private final SessionConfig sessionConfig;
@@ -37,6 +39,9 @@ public class UserSessionCreateServiceImpl implements UserSessionCreateService {
                         .expiresAt(sessionConfig.getAccessExpiry())
                         .clientAddress(clientAddress)
                         .build())
-                .map(a -> accessTokenBuilder.accessToken(a));
+                .map(a -> accessTokenBuilder.accessToken(a))
+                .doOnSuccess(a -> log.info("Created user session."))
+                .doOnError(e -> log.error("Failed to create user session. {}",
+                        e.getLocalizedMessage()));
     }
 }

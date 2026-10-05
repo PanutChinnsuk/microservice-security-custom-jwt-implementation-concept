@@ -1,5 +1,6 @@
 package com.panut.proj.authenticationservice.service.impl;
 
+import com.panut.micro.micronaughti.exception.Conflict;
 import com.panut.micro.servicemaps.paths.SessionService;
 import com.panut.micro.servicemaps.paths.UserService;
 import com.panut.proj.authenticationservice.controller.request.UserRegisterRequest;
@@ -37,6 +38,7 @@ public class RegisterServiceImpl implements RegisterService {
                                 clientAddress
                         )).retrieve()
                         .bodyToMono(AuthenticatedResponseBody.class)
-                );
+                )
+                .onErrorMap(Conflict.class, e -> new Conflict("Username already exists."));
     }
 }
