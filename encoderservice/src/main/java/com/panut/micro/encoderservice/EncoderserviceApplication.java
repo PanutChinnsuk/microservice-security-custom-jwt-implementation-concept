@@ -1,5 +1,6 @@
 package com.panut.micro.encoderservice;
 
+
 import com.panut.micro.encoderservice.config.MicronaughtiConfig;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -10,11 +11,12 @@ import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoCon
 import org.springframework.context.annotation.Bean;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
+
 @SpringBootApplication(exclude = {R2dbcAutoConfiguration.class,
 UserDetailsServiceAutoConfiguration.class,
 ReactiveUserDetailsServiceAutoConfiguration.class})
 public class EncoderserviceApplication {
-	
+
 
 	public static void main(String[] args) {
 		SpringApplication.run(EncoderserviceApplication.class, args);

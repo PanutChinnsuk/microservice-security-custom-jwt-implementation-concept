@@ -40,6 +40,12 @@ public class MonoGlobalExceptionHandler {
         return handleError(e, w, HttpStatus.CONFLICT);
     }
 
+    @ExceptionHandler(RateLimitExceeded.class)
+    public Mono<ResponseEntity<Map<String,String>>> handleRateLimit(RateLimitExceeded e,
+                                                                    ServerWebExchange w) {
+        return handleError(e, w, HttpStatus.TOO_MANY_REQUESTS);
+    }
+
     @ExceptionHandler(Forbidden.class)
     public Mono<ResponseEntity<Map<String,String>>> handleForbidden(Conflict e,
                                                                    ServerWebExchange w) {
@@ -71,10 +77,6 @@ public class MonoGlobalExceptionHandler {
                                                                    ServerWebExchange w) {
         return handleError(e, w, HttpStatus.NOT_ACCEPTABLE);
     }
-
-
-
-
 
 
     @ExceptionHandler(Exception.class)

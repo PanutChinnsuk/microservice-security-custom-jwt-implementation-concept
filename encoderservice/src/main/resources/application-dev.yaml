@@ -2,8 +2,15 @@ server:
   port: 8012
 
 spring:
+
+
+
+
   application:
     name: encoderservice
+
+session:
+  secret-key: apiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKey
 
 
 micronaughti:
