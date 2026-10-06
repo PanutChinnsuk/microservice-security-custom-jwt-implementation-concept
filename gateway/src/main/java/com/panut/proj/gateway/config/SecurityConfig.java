@@ -1,18 +1,21 @@
-package com.panut.proj.usecaseservice;
+package com.panut.proj.gateway.config;
 
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.web.server.SecurityWebFilterChain;
+import org.springframework.security.web.server.context.NoOpServerSecurityContextRepository;
+import org.springframework.stereotype.Component;
 
-@Configuration
-public class Security {
 
+@Component
+public class SecurityConfig {
 
     @Bean
     public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http) {
-        return http.csrf(csrfSpec -> csrfSpec.disable())
+        return http.csrf(c -> c.disable())
+                .securityContextRepository(NoOpServerSecurityContextRepository.getInstance())
                 .authorizeExchange(a -> a.anyExchange().permitAll())
                 .build();
     }
+
 }

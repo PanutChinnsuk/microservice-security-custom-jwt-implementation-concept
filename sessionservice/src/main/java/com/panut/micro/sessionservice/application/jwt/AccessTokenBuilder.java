@@ -49,7 +49,7 @@ public class AccessTokenBuilder {
         return finalizedJwt(
                 defaultJwt(userSession.getExpiresAt(),
                         userSession.getId())
-                        .claim(AccessTokenClaim.USER_ID_CLAIM,
+                        .claim(JwtTokenClaim.USER_ID_CLAIM,
                                 userSession.getUserId())
         );
     }

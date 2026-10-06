@@ -3,6 +3,7 @@ package com.panut.micro.micronaughti.services.signature.jwt;
 import com.panut.micro.micronaughti.services.config.DefaultServiceSignatureConfig;
 import com.panut.micro.micronaughti.services.config.SessionApiKey;
 import com.panut.micro.micronaughti.services.signature.UserSignature;
+import com.panut.micro.micronaughti.services.signature.jwt.info.UserTokenInfo;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +17,7 @@ import java.util.List;
 @Slf4j
 public class JwtTokenClaim {
     public static final String USER_ROLE_CLAIM = "roles";
+    public static final String USER_ID_CLAIM = "userId";
     public static final String SERVICE_AUTHORITY_CLAIM = "serviceAuthorities";
 
 
@@ -74,23 +76,6 @@ public class JwtTokenClaim {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     public static Mono<UserSignature> toUserSignature(Claims claims) {
         return Mono.fromSupplier(() -> {
             List<String> userRoles = claims.get(USER_ROLE_CLAIM, List.class);
@@ -98,6 +83,18 @@ public class JwtTokenClaim {
             return new UserSignature(userRoles);
         }).subscribeOn(Schedulers.boundedElastic());
     }
+
+    public static Mono<UserTokenInfo> getTokenId(Claims claims) {
+        return Mono.fromSupplier(() -> {
+            String sessionId = claims.getId();
+            String userId = claims.get(USER_ID_CLAIM, String.class);
+            if (userId == null) throw new IllegalStateException("userId claim does not exist" +
+                    " from validated user token.");
+
+            return new UserTokenInfo(sessionId, userId);
+        }).subscribeOn(Schedulers.boundedElastic());
+    }
+
 
 
 
