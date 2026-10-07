@@ -1,3 +1,6 @@
+server:
+  port: 8020
+
 spring:
   application:
     name: ratelimitingservice
@@ -7,8 +10,13 @@ spring:
 
   data:
     redis:
+     isCluster: false
      host: localhost
      port: 2026
+
+
+
+
 
 
 eureka:

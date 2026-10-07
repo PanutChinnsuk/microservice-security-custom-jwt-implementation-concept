@@ -23,7 +23,7 @@ public class RateLimitingController {
     @MonoServiceHasAuthority(RateLimitingService.apiAuthority)
     @PostMapping(RateLimitingService.apiMethod)
     public Mono<Boolean> api(@RequestBody @Valid ApiRateLimitRequest r) {
-        return rateLimitService.fallback(r.getSessionId());
+        return rateLimitService.limit(r.getSessionId());
     }
 
 }

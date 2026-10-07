@@ -54,6 +54,18 @@ public class SecurityFilter implements GlobalFilter, Ordered {
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+        System.out.println("Before rate limiting.");
+        if (1==1) {
+            System.out.println("Before rate limiting.");
+
+            return Mono.just(new UserTokenInfo("sessionId", "userId"))
+                    .flatMap(a -> rateLimiting(a))
+                    //.flatMap(a -> validateUserSession(a, exchange))
+                    .then(chain.filter(exchange));
+        }
+
+
+
         return JwtTokenHeader.hasHeader(JwtTokenHeader.USER_AUTH_HEADER, exchange)
                 .flatMap(has -> {
                     if (!has) return chain.filter(exchange);

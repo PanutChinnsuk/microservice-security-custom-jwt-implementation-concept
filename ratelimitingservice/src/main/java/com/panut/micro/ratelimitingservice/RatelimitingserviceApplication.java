@@ -1,5 +1,6 @@
 package com.panut.micro.ratelimitingservice;
 
+import com.panut.micro.ratelimitingservice.service.RateLimitService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -14,10 +15,10 @@ import reactor.core.publisher.Mono;
 ReactiveUserDetailsServiceAutoConfiguration.class,
 R2dbcAutoConfiguration.class})
 public class RatelimitingserviceApplication {
-	private final ReactiveRedisTemplate<String, String> template;
+	private final RateLimitService rateLimitService;
 
-	public RatelimitingserviceApplication(ReactiveRedisTemplate<String, String> template) {
-		this.template = template;
+	public RatelimitingserviceApplication(RateLimitService rateLimitService) {
+		this.rateLimitService = rateLimitService;
 	}
 
 
@@ -30,19 +31,8 @@ public class RatelimitingserviceApplication {
 	@Bean
 	public CommandLineRunner commandLineRunner() {
 		return args -> {
-			String ass = "shit";
-
-			template.opsForValue().set(ass, ass).subscribe();
-
-			Mono<Boolean> t = template
-					.hasKey(ass)
-							.map(a -> {
-								System.out.println(a);
-
-								return a;
-							});
-
-			t.subscribe();
+			Mono<Boolean> shit = rateLimitService.limit("aaa");
+			shit.subscribe();
 
 			System.out.println("Rate limiting started////////////////");
 		};
