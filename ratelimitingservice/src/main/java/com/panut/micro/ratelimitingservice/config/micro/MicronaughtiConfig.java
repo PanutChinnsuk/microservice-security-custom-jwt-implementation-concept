@@ -1,4 +1,4 @@
-package com.panut.micro.ratelimitingservice.config;
+package com.panut.micro.ratelimitingservice.config.micro;
 
 import com.panut.micro.micronaughti.services.config.DefaultServiceSignatureConfig;
 import org.springframework.beans.factory.annotation.Value;

@@ -13,8 +13,8 @@ public class SecurityConfig {
     public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http) {
         return http.csrf(c -> c.disable())
                 .securityContextRepository(NoOpServerSecurityContextRepository.getInstance())
-                .authorizeExchange(a -> a.anyExchange()
-                        .hasAnyAuthority("USER"))
+                .authorizeExchange(a -> a
+                        .anyExchange().permitAll())
                 .build();
     }
 }

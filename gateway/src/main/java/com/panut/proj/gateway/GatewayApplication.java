@@ -9,12 +9,14 @@ import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoCon
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.context.annotation.Bean;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 import java.util.List;
 
 @SpringBootApplication(exclude = {UserDetailsServiceAutoConfiguration.class,
 ReactiveUserDetailsServiceAutoConfiguration.class,
 R2dbcAutoConfiguration.class})
+@EnableScheduling
 public class GatewayApplication {
 	private final DiscoveryClient discoveryClient;
 

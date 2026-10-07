@@ -29,6 +29,7 @@ public class RouteConfig {
                         .uri("lb://AUTHENTICATIONSERVICE"))
 
 
+
                 .build();
     }
 

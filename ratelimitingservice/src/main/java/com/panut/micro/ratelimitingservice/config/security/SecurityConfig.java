@@ -1,4 +1,4 @@
-package com.panut.micro.ratelimitingservice.config;
+package com.panut.micro.ratelimitingservice.config.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,12 +9,14 @@ import org.springframework.security.web.server.context.NoOpServerSecurityContext
 @Configuration
 public class SecurityConfig {
 
+
+
     @Bean
     public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http) {
         return http.csrf(c -> c.disable())
                 .securityContextRepository(NoOpServerSecurityContextRepository.getInstance())
-                .authorizeExchange(a -> a.anyExchange()
-                        .hasAnyAuthority("USER"))
+                .authorizeExchange(a ->
+                        a.anyExchange().permitAll())
                 .build();
     }
 }

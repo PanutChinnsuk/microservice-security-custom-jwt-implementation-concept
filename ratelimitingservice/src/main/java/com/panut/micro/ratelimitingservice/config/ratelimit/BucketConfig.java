@@ -1,16 +1,13 @@
-package com.panut.micro.ratelimitingservice.config;
+package com.panut.micro.ratelimitingservice.config.ratelimit;
 
 import io.github.bucket4j.Bandwidth;
-import io.github.bucket4j.BandwidthBuilder;
 import io.github.bucket4j.Bucket;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 
 import java.time.Duration;
 
 
-public class FallbackBucketConfig {
-    private static Bandwidth bandwidth() {
+public class BucketConfig {
+    public static Bandwidth defaultBandwidth() {
         return Bandwidth.builder()
                 .capacity(10)
                 .refillGreedy(1, Duration.ofSeconds(10))
@@ -19,7 +16,7 @@ public class FallbackBucketConfig {
 
     public static Bucket defaultBucket() {
         return Bucket.builder()
-                .addLimit(bandwidth())
+                .addLimit(defaultBandwidth())
                 .build();
     }
 }

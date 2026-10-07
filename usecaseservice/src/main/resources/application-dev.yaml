@@ -6,6 +6,11 @@ spring:
   application:
     name: usecaseservice
 
+session:
+  secret-key: secretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecret
+
+
+
 
 eureka:
   client:
