@@ -44,8 +44,7 @@ public class SecurityFilter implements GlobalFilter, Ordered {
         return webClient.post()
                 .uri(SessionService.validateSession)
                 .bodyValue(new UserSessionValidateRequest(info.userId(),
-                        info.sessionId(), ServerHttpRequests
-                        .getIpAddress(ex.getRequest())))
+                        info.sessionId()))
                 .retrieve()
                 .bodyToMono(SessionValidatedResponse.class)
                 .onErrorMap(BusinessException.class,
@@ -55,15 +54,14 @@ public class SecurityFilter implements GlobalFilter, Ordered {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         System.out.println("Before rate limiting.");
-        if (1==1) {
+        if (1==12) {
             System.out.println("Before rate limiting.");
 
             return Mono.just(new UserTokenInfo("sessionId", "userId"))
                     .flatMap(a -> rateLimiting(a))
-                    //.flatMap(a -> validateUserSession(a, exchange))
+                    .flatMap(a -> validateUserSession(a, exchange))
                     .then(chain.filter(exchange));
         }
-
 
 
         return JwtTokenHeader.hasHeader(JwtTokenHeader.USER_AUTH_HEADER, exchange)

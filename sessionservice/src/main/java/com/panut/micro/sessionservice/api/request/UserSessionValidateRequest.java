@@ -11,6 +11,5 @@ public class UserSessionValidateRequest {
     @NotBlank
     private String sessionId;
 
-    @NotBlank
-    private String clientAddress;
+
 }

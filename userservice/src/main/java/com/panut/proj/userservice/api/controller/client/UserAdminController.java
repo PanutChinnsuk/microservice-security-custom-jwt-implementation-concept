@@ -1,6 +1,7 @@
 package com.panut.proj.userservice.api.controller.client;
 
 import com.panut.proj.userservice.api.request.UserAddRequest;
+import com.panut.proj.userservice.api.responsebody.UserLoginResponseBody;
 import com.panut.proj.userservice.api.responsebody.UserResponseBody;
 import com.panut.proj.userservice.application.orchestrator.UserOrchestrator;
 import jakarta.validation.Valid;
@@ -22,7 +23,7 @@ public class UserAdminController {
 
 
     @PostMapping("/add")
-    public Mono<ResponseEntity<UserResponseBody>> addUser(@Valid
+    public Mono<ResponseEntity<UserLoginResponseBody>> addUser(@Valid
                                                           @RequestBody
                                                           UserAddRequest r) {
         return userOrchestrator

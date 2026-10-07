@@ -7,7 +7,7 @@ spring:
     name: usecaseservice
 
 session:
-  secret-key: secretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecret
+  secret-key: apiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKey
 
 
 

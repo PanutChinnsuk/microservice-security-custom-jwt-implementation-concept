@@ -38,6 +38,8 @@ public class LoginServiceImpl implements LoginService {
             String rawPassword,
             String clientAddress
     ) {
+        log.info("User auths: {}", a.getUserAuthorities());
+
         return webClient
                 .post()
                 .uri(EncoderService.match)
@@ -50,7 +52,7 @@ public class LoginServiceImpl implements LoginService {
                             .post()
                             .uri(SessionService.createAccessSession)
                             .bodyValue(new UserSessionCreateRequest(a.getUserId(),
-                                    clientAddress))
+                                    clientAddress, a.getUserAuthorities()))
                             .retrieve()
                             .bodyToMono(AuthenticatedResponseBody.class);
 

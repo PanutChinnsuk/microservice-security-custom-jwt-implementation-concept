@@ -1,5 +1,6 @@
 package com.panut.micro.sessionservice.api.controller;
 
+import com.panut.micro.micronaughti.services.ServerHttpRequests;
 import com.panut.micro.micronaughti.services.aop.anno.MonoServiceHasAuthority;
 import com.panut.micro.servicemaps.paths.SessionService;
 import com.panut.micro.sessionservice.api.request.UserSessionCreateRequest;
@@ -10,6 +11,7 @@ import com.panut.micro.sessionservice.application.backend.service.UserSessionCre
 import com.panut.micro.sessionservice.application.backend.service.UserSessionValidationService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,7 +35,8 @@ public class SessionController {
     public Mono<SessionCreateResponse> createAccessSession(@RequestBody
                                                     @Valid UserSessionCreateRequest r) {
         return userSessionCreateService.createUserSession(
-                r.getUserId(),r.getClientAddress()
+                r.getUserId(),r.getClientAddress(),
+                r.getUserAuthorities()
         ).map(SessionCreateResponse::toResponse);
 
     }
@@ -41,11 +44,12 @@ public class SessionController {
     @MonoServiceHasAuthority(SessionService.validateSessionAuhority)
     @PostMapping(SessionService.validateSessionMethod)
     public Mono<SessionValidatedResponse> validateSession(@RequestBody
-                                                                           @Valid UserSessionValidateRequest r) {
+                                                                           @Valid UserSessionValidateRequest r,
+                                                          ServerHttpRequest req) {
         return userSessionValidationService
                 .validateUserSession(r.getSessionId(),
                         r.getCurrentUserId(),
-                        r.getClientAddress());
+                        ServerHttpRequests.getIpAddress(req));
 
     }
 }

@@ -43,9 +43,7 @@ public class User extends UUIDStringBaseEntity {
         return new UserResponseBody(getId(), username);
     }
 
-    public UserLoginResponseBody toLoginResponse() {
-        return new UserLoginResponseBody(getId(), username, passwordHash);
-    }
+
 
 
 

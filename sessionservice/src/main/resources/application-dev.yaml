@@ -14,8 +14,8 @@ spring:
 
 session:
   expiry-based-time-zone: +07:00
-  access-expires-minutes: 5
-  secret-key: secretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecretsecretKeyVerySecret
+  access-expires-minutes: 180
+  secret-key: apiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKeyapiKey
 
 micronaughti:
   secret-key: seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey

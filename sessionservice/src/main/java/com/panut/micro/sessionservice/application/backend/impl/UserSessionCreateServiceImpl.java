@@ -11,6 +11,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import reactor.core.publisher.Mono;
 
+import java.util.List;
+
 @Service
 @Transactional
 @Slf4j
@@ -32,14 +34,16 @@ public class UserSessionCreateServiceImpl implements UserSessionCreateService {
 
     @Override
     public Mono<String> createUserSession(final String userId,
-                                               final String clientAddress) {
+                                          final String clientAddress,
+                                          final List<String> userAuthorities) {
         return userSessionEntityManager
                 .save(UserSession.builder()
                         .userId(userId)
                         .expiresAt(sessionConfig.getAccessExpiry())
                         .clientAddress(clientAddress)
                         .build())
-                .map(a -> accessTokenBuilder.accessToken(a))
+                .map(a -> accessTokenBuilder.accessToken(a,
+                        userAuthorities))
                 .doOnSuccess(a -> log.info("Created user session."))
                 .doOnError(e -> log.error("Failed to create user session. {}",
                         e.getLocalizedMessage()));

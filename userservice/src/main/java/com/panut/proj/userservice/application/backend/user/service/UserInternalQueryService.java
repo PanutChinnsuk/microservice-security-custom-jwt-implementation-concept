@@ -2,6 +2,7 @@ package com.panut.proj.userservice.application.backend.user.service;
 
 import com.panut.proj.userservice.api.responsebody.UserLoginResponseBody;
 import com.panut.proj.userservice.api.responsebody.UserResponseBody;
+import com.panut.proj.userservice.application.backend.user.query.UserAuthorityQuery;
 import com.panut.proj.userservice.application.backend.user.query.UserFinder;
 import com.panut.proj.userservice.infrastructure.model.User;
 import org.springframework.stereotype.Service;
@@ -16,8 +17,8 @@ public class UserInternalQueryService {
     }
 
     public Mono<UserLoginResponseBody> getForLogin(String username) {
-        return userFinder.findGenericUserByUsername(username)
-                .map(User::toLoginResponse);
+        return userFinder.findUserByUsernameWithAuthorities(username)
+                .map(UserAuthorityQuery::toLoginResponse);
     }
 
     public Mono<UserResponseBody> findByUsername(String username) {

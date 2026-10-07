@@ -6,6 +6,7 @@ import com.panut.micro.servicemaps.paths.UserService;
 import com.panut.proj.authenticationservice.controller.request.UserRegisterRequest;
 import com.panut.proj.authenticationservice.controller.request.UserSessionCreateRequest;
 import com.panut.proj.authenticationservice.controller.response.AuthenticatedResponseBody;
+import com.panut.proj.authenticationservice.controller.response.UserLoginResponseBody;
 import com.panut.proj.authenticationservice.controller.response.UserResponseBody;
 import com.panut.proj.authenticationservice.service.RegisterService;
 import org.springframework.stereotype.Service;
@@ -30,12 +31,13 @@ public class RegisterServiceImpl implements RegisterService {
                 .uri(UserService.register)
                 .bodyValue(r)
                 .retrieve()
-                .bodyToMono(UserResponseBody.class)
+                .bodyToMono(UserLoginResponseBody.class)
                 .flatMap(a -> webClient.post()
                         .uri(SessionService.createAccessSession)
                         .bodyValue(new UserSessionCreateRequest(
                                 a.getUserId(),
-                                clientAddress
+                                clientAddress,
+                                a.getUserAuthorities()
                         )).retrieve()
                         .bodyToMono(AuthenticatedResponseBody.class)
                 )

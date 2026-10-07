@@ -43,7 +43,7 @@ public class UserInternalController {
 
     @MonoServiceHasAuthority(UserService.registerAuthority)
     @PostMapping(UserService.registerMethod)
-    public Mono<UserResponseBody> register(@RequestBody @Valid
+    public Mono<UserLoginResponseBody> register(@RequestBody @Valid
                                            UserRegisterRequest r) {
         return userOrchestrator.createUser(r.getUsername(),
                 r.getUserPassword());
