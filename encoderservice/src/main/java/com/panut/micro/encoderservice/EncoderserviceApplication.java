@@ -5,6 +5,7 @@ import com.panut.micro.encoderservice.config.MicronaughtiConfig;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.kafka.autoconfigure.KafkaAutoConfiguration;
 import org.springframework.boot.r2dbc.autoconfigure.R2dbcAutoConfiguration;
 import org.springframework.boot.security.autoconfigure.ReactiveUserDetailsServiceAutoConfiguration;
 import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration;
@@ -14,7 +15,8 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
 @SpringBootApplication(exclude = {R2dbcAutoConfiguration.class,
 UserDetailsServiceAutoConfiguration.class,
-ReactiveUserDetailsServiceAutoConfiguration.class})
+ReactiveUserDetailsServiceAutoConfiguration.class,
+KafkaAutoConfiguration.class})
 public class EncoderserviceApplication {
 
 

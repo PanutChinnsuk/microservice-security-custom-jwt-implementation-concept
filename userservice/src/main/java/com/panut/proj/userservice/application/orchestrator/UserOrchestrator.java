@@ -1,6 +1,8 @@
 package com.panut.proj.userservice.application.orchestrator;
 
+import com.panut.proj.userservice.api.responsebody.UserLoginResponseBody;
 import com.panut.proj.userservice.api.responsebody.UserResponseBody;
+import com.panut.proj.userservice.application.backend.user.query.UserAuthorityQuery;
 import com.panut.proj.userservice.application.backend.user.service.UserCreateService;
 import com.panut.proj.userservice.infrastructure.model.User;
 import org.springframework.stereotype.Service;
@@ -17,9 +19,9 @@ public class UserOrchestrator {
     }
 
 
-    public Mono<UserResponseBody> createUser(final String username,
-                                             final String userPassword) {
+    public Mono<UserLoginResponseBody> createUser(final String username,
+                                                  final String userPassword) {
         return userCreateService.createUser(username, userPassword)
-                .map(User::toResponse);
+                .map(UserAuthorityQuery::toLoginResponse);
     }
 }

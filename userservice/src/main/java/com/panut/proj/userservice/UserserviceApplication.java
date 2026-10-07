@@ -9,6 +9,7 @@ import com.panut.proj.userservice.core.UserRoleEnum;
 import com.panut.proj.userservice.infrastructure.model.User;
 import com.panut.proj.userservice.infrastructure.model.UserRoleType;
 import com.panut.proj.userservice.infrastructure.repository.UserRepository;
+import com.panut.proj.userservice.infrastructure.repository.UserRoleRepository;
 import com.panut.proj.userservice.infrastructure.repository.UserRoleTypeRepository;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.springframework.boot.CommandLineRunner;
@@ -22,6 +23,7 @@ import org.springframework.kafka.config.TopicBuilder;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.net.URI;
@@ -31,7 +33,11 @@ import java.net.URI;
 ReactiveUserDetailsServiceAutoConfiguration.class})
 @EnableScheduling
 public class UserserviceApplication {
+	private final UserRoleRepository userRoleRepository;
 
+	public UserserviceApplication(UserRoleRepository userRoleRepository) {
+		this.userRoleRepository = userRoleRepository;
+	}
 
 	public static void main(String[] args) {
 
@@ -45,6 +51,11 @@ public class UserserviceApplication {
 	@Bean
 	public CommandLineRunner commandLineRunner(KafkaTemplate<String, UserResponseBody> template) {
 		return args -> {
+			Flux<String> st = userRoleRepository.findAllUserRoles(
+					"a40f29d2-115f-41bc-8ff6-e9738636e7de"
+			).doOnNext(a -> System.out.println(a));
+
+			st.subscribe();
 			System.out.println("User service started//////////");
 		};
 	}
