@@ -1,0 +1,23 @@
+server:
+  port: 8011
+
+
+micronaughti:
+  secret-key: seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey
+
+spring:
+  application:
+    name: userservice
+  r2dbc:
+    url: r2dbc:mysql://${DB_HOST}:${DB_PORT}/${MYSQL_DATABASE}
+    username: ${MYSQL_USERNAME}
+    password: ${MYSQL_ROOT_PASSWORD}
+
+session:
+  secret-key: ${MAIN_API_KEY}
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${EUREKA_URL}
