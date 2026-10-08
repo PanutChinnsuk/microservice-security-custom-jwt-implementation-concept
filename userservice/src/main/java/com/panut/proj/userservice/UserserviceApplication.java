@@ -51,11 +51,8 @@ public class UserserviceApplication {
 	@Bean
 	public CommandLineRunner commandLineRunner(KafkaTemplate<String, UserResponseBody> template) {
 		return args -> {
-			Flux<String> st = userRoleRepository.findAllUserRoles(
-					"a40f29d2-115f-41bc-8ff6-e9738636e7de"
-			).doOnNext(a -> System.out.println(a));
 
-			st.subscribe();
+
 			System.out.println("User service started//////////");
 		};
 	}

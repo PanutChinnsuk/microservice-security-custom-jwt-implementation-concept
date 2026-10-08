@@ -1,0 +1,31 @@
+services:
+  mysqlservice:
+    container_name: mysql_database
+    env_file: .env
+    image: mysql:latest
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    volumes:
+      - sql-data:/var/lib/mysql
+      - ./resources:/docker-entrypoint-initdb.d
+
+
+  userservice:
+    build: ./userservice
+    container_name: userservice_ct
+    env_file:
+      - .env
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - mysqlservice
+
+    restart: no
+
+
+volumes:
+  sql-data:
