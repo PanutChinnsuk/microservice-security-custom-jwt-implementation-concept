@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: authenticationservice
+
+
+
+server:
+  port: 8014
+
+micronaughti:
+  secret-key: seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey
+
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${EUREKA_URL}

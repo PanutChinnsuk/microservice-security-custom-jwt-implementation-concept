@@ -1,0 +1,29 @@
+server:
+  port: 8013
+
+spring:
+  r2dbc:
+    url: r2dbc:mysql://${DB_HOST}:${DB_PORT}/${MYSQL_DATABASE}
+    username: ${MYSQL_USERNAME}
+    password: ${MYSQL_ROOT_PASSWORD}
+
+
+  application:
+    name: sessionservice
+
+
+session:
+  expiry-based-time-zone: +07:00
+  access-expires-minutes: 180
+  secret-key: ${MAIN_API_KEY}
+
+micronaughti:
+  secret-key: seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey
+
+
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${EUREKA_URL}

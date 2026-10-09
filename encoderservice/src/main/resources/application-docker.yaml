@@ -1,0 +1,19 @@
+server:
+  port: 8012
+
+spring:
+  application:
+    name: encoderservice
+
+session:
+  secret-key: ${MAIN_API_KEY}
+
+
+micronaughti:
+  secret-key: seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${EUREKA_URL}
+

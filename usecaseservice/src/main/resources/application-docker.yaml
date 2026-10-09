@@ -1,0 +1,18 @@
+server:
+  port: 8010
+
+
+spring:
+  application:
+    name: usecaseservice
+
+session:
+  secret-key: ${MAIN_API_KEY}
+
+
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${EUREKA_URL}
