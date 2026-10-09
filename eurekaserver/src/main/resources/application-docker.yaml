@@ -1,0 +1,7 @@
+server:
+  port: ${EUREKA_PORT}
+
+eureka:
+  client:
+    registerWithEureka: false
+    fetchRegistry: false

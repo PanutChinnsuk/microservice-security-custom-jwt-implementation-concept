@@ -1,0 +1,27 @@
+server:
+  port: 8020
+
+spring:
+  application:
+    name: ratelimitingservice
+
+
+  data:
+    redis:
+     isCluster: false
+     host: ${STANDALONE_REDIS_HOST}
+     port: ${STANDALONE_REDIS_PORT}
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: ${EUREKA_URL}
+
+session:
+  secret-key: ${MAIN_API_KEY}
+
+
+
+micronaughti:
+  secret-key: seserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyserviceKeyrviceKey

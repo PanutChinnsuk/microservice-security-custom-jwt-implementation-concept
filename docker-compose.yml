@@ -23,7 +23,90 @@ services:
       SPRING_PROFILES_ACTIVE: docker
     depends_on:
       - mysqlservice
+      - eurekaservice
 
+    restart: no
+
+  eurekaservice:
+    build: ./eurekaserver
+    restart: no
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    ports:
+      - ${EUREKA_PORT}:${EUREKA_PORT}
+    container_name: eureka_ct
+
+  authenticationservice:
+    build: ./authenticationservice
+    container_name: authenticationservice_ct
+    restart: no
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - mysqlservice
+      - eurekaservice
+
+
+  encoderservice:
+    container_name: encoderservice_ct
+    env_file: .env
+    build: ./encoderservice
+    restart: no
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - eurekaservice
+
+  usecaseservice:
+    container_name: usecaseservice_ct
+    env_file: .env
+    build: ./usecaseservice
+    restart: no
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - eurekaservice
+
+  sessionservice:
+    build: ./sessionservice
+    container_name: sessionservice_ct
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - mysqlservice
+      - eurekaservice
+    restart: no
+
+  gateway:
+    build: ./gateway
+    container_name: gateway_ct
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - eurekaservice
+    restart: no
+    ports:
+      - ${GATEWAY_PORT}:${GATEWAY_PORT}
+
+  rediscontainer:
+    image: redis:latest
+    container_name: redis_ct
+    restart: always
+    env_file: .env
+    command: --port ${STANDALONE_REDIS_PORT}
+
+  ratelimitingservice:
+    build: ./ratelimitingservice
+    container_name: ratelimitingservice_ct
+    env_file: .env
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    depends_on:
+      - eurekaservice
     restart: no
 
 
