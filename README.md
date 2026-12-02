@@ -1,0 +1,1 @@
+> **Note:** This repository is maintained as a conceptual reference. Its concepts and implementations have been applied to the [Spring Boot Reactive Microservice Multi-Currency Non-Consumer Bank Transaction Processing Engine](https://github.com/PanutChinnsuk/Spring-boot-reactive-microservice-multicurrency-non-consumer-bank-transaction-processing-engine/tree/master/cores).
